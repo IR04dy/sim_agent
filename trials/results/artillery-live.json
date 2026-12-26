@@ -1,0 +1,223 @@
+{
+ "run_seconds": 80.7,
+ "console_period_marks": [
+  [
+   52.89,
+   "Metrics for period to: 15:29:50(+0300) (width: 5.996s)"
+  ],
+  [
+   62.92,
+   "Metrics for period to: 15:30:00(+0300) (width: 9.997s)"
+  ],
+  [
+   72.94,
+   "Metrics for period to: 15:30:10(+0300) (width: 9.997s)"
+  ],
+  [
+   78.97,
+   "Metrics for period to: 15:30:20(+0300) (width: 9.183s)"
+  ],
+  [
+   78.98,
+   "All VUs finished. Total time: 37 seconds"
+  ],
+  [
+   78.98,
+   "Summary report @ 15:30:21(+0300)"
+  ]
+ ],
+ "report_file_seen_before_exit": true,
+ "periods_in_report": 4,
+ "period_keys": [
+  "counters",
+  "firstCounterAt",
+  "firstHistogramAt",
+  "firstMetricAt",
+  "histograms",
+  "http.request_rate",
+  "lastCounterAt",
+  "lastHistogramAt",
+  "lastMetricAt",
+  "period",
+  "rates",
+  "summaries"
+ ],
+ "period_counters": {
+  "vusers.created_by_name.ok": 92,
+  "vusers.created": 117,
+  "http.requests": 117,
+  "http.codes.200": 92,
+  "http.responses": 117,
+  "http.downloaded_bytes": 1554,
+  "plugins.metrics-by-endpoint./api/products.codes.200": 92,
+  "vusers.failed": 0,
+  "vusers.completed": 117,
+  "vusers.created_by_name.bad": 25,
+  "http.codes.500": 25,
+  "plugins.metrics-by-endpoint./boom.codes.500": 25
+ },
+ "period_rates": {
+  "http.request_rate": 20
+ },
+ "period_summaries": {
+  "http.response_time": {
+   "min": 0,
+   "max": 4,
+   "count": 117,
+   "p50": 0,
+   "median": 0,
+   "p95": 1,
+   "p99": 2
+  },
+  "http.response_time.2xx": {
+   "min": 0,
+   "max": 4,
+   "count": 92,
+   "p50": 0,
+   "median": 0,
+   "p95": 1,
+   "p99": 2
+  },
+  "plugins.metrics-by-endpoint.response_time./api/products": {
+   "min": 0,
+   "max": 4,
+   "count": 92,
+   "p50": 0,
+   "median": 0,
+   "p95": 1,
+   "p99": 2
+  },
+  "vusers.session_length": {
+   "min": 1.5,
+   "max": 19.5,
+   "count": 117,
+   "p50": 2.5,
+   "median": 2.5,
+   "p95": 9.5,
+   "p99": 9.7
+  },
+  "http.response_time.5xx": {
+   "min": 0,
+   "max": 1,
+   "count": 25,
+   "p50": 0,
+   "median": 0,
+   "p95": 1,
+   "p99": 1
+  },
+  "plugins.metrics-by-endpoint.response_time./boom": {
+   "min": 0,
+   "max": 1,
+   "count": 25,
+   "p50": 0,
+   "median": 0,
+   "p95": 1,
+   "p99": 1
+  }
+ },
+ "period_times": [
+  [
+   1797424184001,
+   1797424189997,
+   "1797424180000"
+  ],
+  [
+   1797424190001,
+   1797424199998,
+   "1797424190000"
+  ],
+  [
+   1797424200001,
+   1797424209998,
+   "1797424200000"
+  ],
+  [
+   1797424210001,
+   1797424219184,
+   "1797424210000"
+  ]
+ ],
+ "statsd_packets": 318,
+ "statsd_first_at": 40.3,
+ "statsd_arrival_seconds": [
+  40,
+  52,
+  62,
+  72,
+  78
+ ],
+ "statsd_sample": [
+  "_e{40,29}:Started: Artillery.io Test 1797424145354|Target: http://127.0.0.1:5460|p:low|t:info",
+  "simvusers.created_by_name.ok:92|c",
+  "simvusers.created:117|c",
+  "simhttp.requests:117|c",
+  "simhttp.codes.200:92|c",
+  "simhttp.responses:117|c",
+  "simhttp.downloaded_bytes:1554|c",
+  "simplugins.metrics-by-endpoint./api/products.codes.200:92|c",
+  "simvusers.failed:0|c",
+  "simvusers.completed:117|c",
+  "simvusers.created_by_name.bad:25|c",
+  "simhttp.codes.500:25|c",
+  "simplugins.metrics-by-endpoint./boom.codes.500:25|c",
+  "simhttp.response_time.min:0|g",
+  "simhttp.response_time.max:4|g",
+  "simhttp.response_time.count:117|g",
+  "simhttp.response_time.mean:0.5|g",
+  "simhttp.response_time.p50:0|g",
+  "simhttp.response_time.median:0|g",
+  "simhttp.response_time.p75:1|g",
+  "simhttp.response_time.p90:1|g",
+  "simhttp.response_time.p95:1|g",
+  "simhttp.response_time.p99:2|g",
+  "simhttp.response_time.p999:2|g",
+  "simhttp.response_time.2xx.min:0|g"
+ ],
+ "console_sample": [
+  "Test run id: twt4n_k8m6f3y4xmn7mzfy8tdyghacf65tc_jk7j",
+  "Phase started: unnamed (index: 0, duration: 35s) 15:29:43(+0300)",
+  "",
+  "--------------------------------------",
+  "Metrics for period to: 15:29:50(+0300) (width: 5.996s)",
+  "--------------------------------------",
+  "",
+  "http.codes.200: ................................................................ 92",
+  "http.codes.500: ................................................................ 25",
+  "http.downloaded_bytes: ......................................................... 1554",
+  "http.request_rate: ............................................................. 20/sec",
+  "http.requests: ................................................................. 117",
+  "http.response_time:",
+  "  min: ......................................................................... 0",
+  "  max: ......................................................................... 4",
+  "  mean: ........................................................................ 0.5",
+  "  median: ...................................................................... 0",
+  "  p95: ......................................................................... 1",
+  "  p99: ......................................................................... 2",
+  "http.response_time.2xx:",
+  "  min: ......................................................................... 0",
+  "  max: ......................................................................... 4",
+  "  mean: ........................................................................ 0.6",
+  "  median: ...................................................................... 0",
+  "  p95: ......................................................................... 1",
+  "  p99: ......................................................................... 2",
+  "http.response_time.5xx:",
+  "  min: ......................................................................... 0",
+  "  max: ......................................................................... 1",
+  "  mean: ........................................................................ 0.4",
+  "  median: ...................................................................... 0",
+  "  p95: ......................................................................... 1",
+  "  p99: ......................................................................... 1",
+  "http.responses: ................................................................ 117",
+  "plugins.metrics-by-endpoint./api/products.codes.200: ........................... 92",
+  "plugins.metrics-by-endpoint./boom.codes.500: ................................... 25",
+  "plugins.metrics-by-endpoint.response_time./api/products:",
+  "  min: ......................................................................... 0",
+  "  max: ......................................................................... 4",
+  "  mean: ........................................................................ 0.6",
+  "  median: ...................................................................... 0",
+  "  p95: ......................................................................... 1",
+  "  p99: ......................................................................... 2",
+  "plugins.metrics-by-endpoint.response_time./boom:",
+  "  min: ......................................................................... 0"
+ ]
+}

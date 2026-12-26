@@ -1,0 +1,18 @@
+protocol: 1
+scenario: shop-browse-steady
+description: Ordinary browsing at a rate the shop holds easily.
+target: shop-sim
+environment: test
+load:
+  profile: steady
+  phases:
+    - { name: browse, arrivals: 10/s, duration: 5m }
+requests:
+  - { call: "GET /api/products" }
+assert:
+  system:
+    - { metric: p95, op: "<", value: 300ms }
+    - { metric: error_rate, op: "<=", value: 0.5% }
+limits:
+  max_arrivals: 10/s
+  max_duration: 5m

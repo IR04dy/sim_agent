@@ -1,0 +1,48 @@
+protocol: 1
+scenario: shop-full
+description: Every section of the protocol in one document, for the reader and the tests.
+target: shop-sim
+environment: staging
+credential: shop-partner
+seed: 2026
+data:
+  products: [1, 2, 3]
+  clients: [web, mobile, partner-api]
+precondition:
+  - { call: "GET /api/products", expect: [200, 204] }
+load:
+  profile: ramp
+  phases:
+    - { name: rise, from: 2/s, to: 30/s, over: 90s }
+    - { name: top, arrivals: 30/s, duration: 1h }
+requests:
+  - name: listing
+    call: GET /api/products?sort=name
+    weight: 3
+    query: { page: "{{int(1,5)}}", client: "{{seq(clients)}}" }
+    headers: { Accept-Language: ar, X-Client: partner-api }
+  - name: order
+    call: POST /api/orders
+    weight: 1
+    body: { productId: "{{pick(products)}}", quantity: 2, card: ok, notes: [gift, null, true, 1.5] }
+stress:
+  pattern: slow-send
+  call: POST /api/orders
+  rate: 0.5/s
+  hold: 20s
+assert:
+  system:
+    - { metric: p50, op: "<", value: 200ms, during: top }
+    - { metric: p99, op: "<=", value: 3s, up_to: 25/s }
+    - { metric: timeouts, op: "<", value: 10 }
+  marsad:
+    - { observe: gate, reaches: review, within: 15m, of: phase top start }
+    - { observe: band, stays_below: 3 }
+    - { observe: silence, reported: true, service: shop-payments, within: 4m, of: run start }
+teardown:
+  - { call: "DELETE /api/orders/{id}", params: { id: "{{seq(products)}}" } }
+limits:
+  max_arrivals: 40/s
+  max_duration: 2h
+  max_requests: 200000
+  max_in_flight: 500

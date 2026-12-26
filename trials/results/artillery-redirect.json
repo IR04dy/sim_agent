@@ -1,0 +1,17 @@
+{
+ "flag_off": {
+  "target": 20,
+  "second_listener": 0,
+  "codes": {
+   "http.codes.302": 20
+  }
+ },
+ "default": {
+  "target": 20,
+  "second_listener": 20,
+  "codes": {
+   "http.codes.302": 20,
+   "http.codes.200": 20
+  }
+ }
+}

@@ -1,0 +1,38 @@
+# The same scenario as shop-order-surge.yaml in other spellings: assertions as lines, other units,
+# another key order, a default written out, and an author line the system ignores. Same digest.
+author: llm
+limits: { max_duration: 600s, max_arrivals: "150 / s" }
+assert:
+  marsad:
+    - an incident opens for shop-gateway within 5m of first breach
+    - burn band reaches 2 for shop-gateway within 360s of first breach
+  system:
+    - p95 < 0.8s up to 40/s
+    - error_rate < 1.0% up to 40/s
+requests:
+  - { weight: 40, call: "GET /api/products", name: browse }
+  - { params: { id: "{{ pick( products ) }}" }, weight: 20, call: "GET /api/products/{id}", name: product }
+  - name: order
+    weight: 40
+    body: { card: "{{pick(cards)}}", quantity: "{{int(1, 3)}}", productId: "{{pick(products)}}" }
+    call: POST /api/orders
+load:
+  phases:
+    - { duration: 60s, arrivals: 5/s, name: warm }
+    - { over: 120s, to: 120/s, from: 5.0/s, name: surge }
+    - { duration: 180s, arrivals: 120/s, name: hold }
+  profile: spike
+precondition:
+  - { expect: [200], call: "GET /api/products" }
+data:
+  cards: [ok, ok, ok, declined]
+  products: [1, 2, 3, 5, 8, 13, 21, 34]
+seed: 7
+environment: test
+target: shop-sim
+description: >
+  An order surge on the shop that passes what it can take,
+  to see where it breaks and whether Marsad raises it.
+scenario: shop-order-surge
+protocol: 1
+teardown: []

@@ -1,0 +1,26 @@
+config:
+  target: http://127.0.0.1:5460
+  phases:
+  - duration: 35
+    arrivalRate: 20
+  plugins:
+    metrics-by-endpoint:
+      useOnlyRequestNames: false
+    publish-metrics:
+    - type: statsd
+      host: 127.0.0.1
+      port: 52613
+      prefix: sim
+scenarios:
+- name: ok
+  weight: 4
+  flow:
+  - get:
+      url: /api/products
+      followRedirect: false
+- name: bad
+  weight: 1
+  flow:
+  - get:
+      url: /boom
+      followRedirect: false

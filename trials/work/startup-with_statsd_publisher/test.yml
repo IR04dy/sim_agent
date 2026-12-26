@@ -1,0 +1,16 @@
+config:
+  target: http://127.0.0.1:5460
+  phases:
+  - duration: 5
+    arrivalRate: 5
+  plugins:
+    publish-metrics:
+    - type: statsd
+      host: 127.0.0.1
+      port: 62986
+      prefix: sim.
+scenarios:
+- flow:
+  - get:
+      url: /api/products
+      followRedirect: false

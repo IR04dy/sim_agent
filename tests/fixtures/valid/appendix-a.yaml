@@ -1,0 +1,36 @@
+# Appendix A of the spec: the product plan's example in protocol version 1.
+protocol: 1
+scenario: license-renewal-surge-and-report-flood
+description: >
+  A renewal surge on the License service, plus a flood of expensive report queries,
+  to find where it breaks and confirm Marsad raises it.
+target: license-test
+environment: test
+seed: 20261216
+data:
+  plans: [basic, standard, premium]
+  license_ids: [1001, 1002, 1003, 1004, 1005]
+precondition:
+  - { call: "GET /health", expect: 200 }
+load:
+  profile: spike
+  phases:
+    - { name: warm,  arrivals: 5/s,   duration: 1m }
+    - { name: surge, from: 5/s, to: 400/s, over: 2m }
+    - { name: hold,  arrivals: 400/s, duration: 5m }
+requests:
+  - call: POST /api/v1/licenses/{id}/renew
+    weight: 70
+    params: { id: "{{pick(license_ids)}}" }
+    body: { plan: "{{pick(plans)}}" }
+  - { call: "GET /api/v1/reports/usage?range=90d", weight: 30 }
+assert:
+  system:
+    - { metric: p95,        op: "<", value: 1500ms, up_to: 150/s }
+    - { metric: error_rate, op: "<", value: 1%,     up_to: 150/s }
+  marsad:
+    - { observe: band,     reaches: 3, within: 5m, of: first breach }
+    - { observe: incident, opens: true, service: license, within: 5m, of: first breach }
+limits:
+  max_arrivals: 500/s
+  max_duration: 15m

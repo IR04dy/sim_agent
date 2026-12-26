@@ -1,0 +1,45 @@
+Simulation on `shop-sim` (staging): shop-full
+
+Every section of the protocol in one document, for the reader and the tests.
+
+Set-up
+- Random choices are fixed by seed 2026.
+- Signs in with the stored credential `shop-partner`. Its value is not in this document.
+- List `clients`, 3 values: "web", "mobile", "partner-api"
+- List `products`, 3 values: 1, 2, 3
+
+Before it starts
+- `GET /api/products` must answer 200 or 204.
+
+Load
+- Load that ramps.
+- `rise`: from 2 requests a second to 30 requests a second over 90 seconds.
+- `top`: 30 requests a second for 1 hour.
+- In all: 1 hour 1 minute 30 seconds, with a peak of 30.5 requests a second, the stress pattern included.
+
+Requests
+- 75% `GET /api/products?sort=name` (named `listing`) — query client = the items of the list clients in turn, query page = a random whole number from 1 to 5, header accept-language: ar, header x-client: partner-api
+- 25% `POST /api/orders` (named `order`) — body {"card": "ok", "notes": ["gift", null, true, 1.5], "productId": "<a random item of the list products>", "quantity": 2}
+
+Stress
+- Slow send: each request to `POST /api/orders` is kept sending for 20 seconds, at 0.5 requests a second.
+
+Expected of the system
+- The median response time: below 200 ms, during phase `top`.
+- The response time of 99% of requests: at most 3000 ms, up to 25 requests a second. Above that nothing is asserted.
+- Requests that time out: below 10.
+
+Expected of Marsad
+- The budget gate reaches "review" for any service of the target within 15 minutes of the start of phase `top`.
+- The band stays below 3 for every service of the target during the run.
+- Silence is reported for the service `shop-payments` within 4 minutes of the start of the run.
+
+Afterwards
+- `DELETE /api/orders/{id}` — id = the items of the list products in turn
+
+Limits
+- Never above 40 requests a second.
+- Never longer than 2 hours.
+- Never more than 200000 requests in all.
+- Never more than 500 requests in flight at once.
+- The target's ceiling can lower these and never raises them.

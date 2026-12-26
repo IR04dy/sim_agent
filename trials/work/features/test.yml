@@ -1,0 +1,39 @@
+config:
+  target: http://127.0.0.1:5460
+  phases:
+  - name: warm
+    duration: 10
+    arrivalRate: 5
+  - name: ramp
+    duration: 10
+    arrivalRate: 5
+    rampTo: 40
+  - name: hold
+    duration: 10
+    arrivalRate: 40
+  payload:
+    path: rows.csv
+    fields:
+    - id
+    - plan
+    order: sequence
+  http:
+    timeout: 5
+scenarios:
+- name: browse
+  weight: 3
+  flow:
+  - get:
+      url: /api/products/{{ id }}
+      followRedirect: false
+- name: order
+  weight: 1
+  flow:
+  - post:
+      url: /api/orders
+      followRedirect: false
+      json:
+        plan: '{{ plan }}'
+        id: '{{ id }}'
+        quantity: 2
+        gift: true

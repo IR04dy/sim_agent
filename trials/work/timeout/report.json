@@ -1,0 +1,45 @@
+{
+  "aggregate": {
+    "period": 1797424120000,
+    "counters": {
+      "vusers.created_by_name.0": 20,
+      "vusers.created": 20,
+      "http.requests": 20,
+      "plugins.metrics-by-endpoint./slow.errors.ETIMEDOUT": 20,
+      "errors.ETIMEDOUT": 20,
+      "vusers.failed": 20
+    },
+    "rates": {
+      "http.request_rate": 4
+    },
+    "firstCounterAt": 1797424121006,
+    "lastCounterAt": 1797424126201,
+    "firstMetricAt": 1797424121006,
+    "lastMetricAt": 1797424126201,
+    "summaries": {},
+    "histograms": {}
+  },
+  "intermediate": [
+    {
+      "period": "1797424120000",
+      "counters": {
+        "vusers.created_by_name.0": 20,
+        "vusers.created": 20,
+        "http.requests": 20,
+        "plugins.metrics-by-endpoint./slow.errors.ETIMEDOUT": 20,
+        "errors.ETIMEDOUT": 20,
+        "vusers.failed": 20
+      },
+      "rates": {
+        "http.request_rate": 4
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797424121006,
+      "lastCounterAt": 1797424126201,
+      "firstMetricAt": 1797424121006,
+      "lastMetricAt": 1797424126201,
+      "summaries": {},
+      "histograms": {}
+    }
+  ]
+}

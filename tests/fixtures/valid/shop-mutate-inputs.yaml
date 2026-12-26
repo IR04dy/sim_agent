@@ -1,0 +1,24 @@
+protocol: 1
+scenario: shop-mutate-inputs
+description: Product look-ups and orders where one request in five also carries malformed or boundary values.
+target: shop-sim
+environment: test
+seed: 3
+data:
+  products: [1, 2, 3]
+load:
+  profile: steady
+  phases:
+    - { name: mix, arrivals: 10/s, duration: 2m }
+requests:
+  - { call: "GET /api/products/{id}", weight: 1, params: { id: "{{seq(products)}}" } }
+  - { call: "POST /api/orders", weight: 1, body: { productId: "{{pick(products)}}", quantity: 1, card: ok } }
+inputs:
+  mutate: [ "{id}", body.quantity, body.card ]
+  share: 20%
+assert:
+  system:
+    - { metric: error_rate, op: "<", value: 1% }
+limits:
+  max_arrivals: 10/s
+  max_duration: 2m

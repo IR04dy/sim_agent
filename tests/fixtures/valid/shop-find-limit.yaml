@@ -1,0 +1,24 @@
+protocol: 1
+scenario: shop-find-limit
+description: Step the ordering load up until the shop stops answering in time, and report where.
+target: shop-sim
+environment: test
+seed: 5
+load:
+  profile: steady
+  phases:
+    - { name: step, arrivals: 20/s, duration: 2m }
+requests:
+  - { call: "GET /api/products", weight: 60 }
+  - { call: "POST /api/orders", weight: 40, body: { productId: 1, quantity: 1, card: ok } }
+search:
+  to: 140/s
+  step: 20/s
+  rest: 30s
+assert:
+  system:
+    - { metric: p95, op: "<", value: 1s }
+    - { metric: error_rate, op: "<", value: 1% }
+limits:
+  max_arrivals: 140/s
+  max_duration: 20m

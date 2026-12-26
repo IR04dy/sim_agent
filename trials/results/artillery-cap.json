@@ -1,0 +1,26 @@
+{
+ "asked": 500,
+ "target_total": 78,
+ "max_in_flight_at_target": 10,
+ "counters": {
+  "vusers.created_by_name.0": 78,
+  "vusers.created": 78,
+  "http.requests": 78,
+  "vusers.skipped": 162,
+  "vusers.failed": 0,
+  "vusers.completed": 78
+ },
+ "cap_100": {
+  "asked": 2000,
+  "target_total": 977,
+  "max_in_flight_at_target": 100,
+  "counters": {
+   "vusers.created_by_name.0": 977,
+   "vusers.created": 977,
+   "http.requests": 977,
+   "vusers.skipped": 1023,
+   "vusers.failed": 0,
+   "vusers.completed": 977
+  }
+ }
+}

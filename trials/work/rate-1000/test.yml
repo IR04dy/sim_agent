@@ -1,0 +1,12 @@
+config:
+  target: http://127.0.0.1:5460
+  phases:
+  - duration: 12
+    arrivalRate: 1000
+  http:
+    timeout: 5
+scenarios:
+- flow:
+  - get:
+      url: /api/products
+      followRedirect: false

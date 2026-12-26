@@ -1,0 +1,9 @@
+{
+  "name": "sim-agent-artillery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The load executor of the simulation agent, pinned. Installed without install scripts. Run only through the engine, with telemetry off.",
+  "dependencies": {
+    "artillery": "2.0.34"
+  }
+}

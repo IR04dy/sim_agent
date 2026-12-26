@@ -1,0 +1,13 @@
+config:
+  target: http://127.0.0.1:5460
+  phases:
+  - duration: 10
+    arrivalRate: 200
+    maxVusers: 100
+  http:
+    timeout: 5
+scenarios:
+- flow:
+  - get:
+      url: /slow?ms=1000
+      followRedirect: false

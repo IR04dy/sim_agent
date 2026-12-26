@@ -1,0 +1,21 @@
+protocol: 1
+scenario: practice-surge
+description: "More than the practice shop holds: the gateway starts to refuse, and the Marsad that watches should open an incident."
+target: standin
+environment: test
+load:
+  profile: spike
+  phases:
+    - { name: usual, arrivals: 10/s, duration: 30s }
+    - { name: surge, arrivals: 140/s, duration: 4m }
+requests:
+  - { name: list, call: "GET /api/products", weight: 3 }
+  - { name: order, call: POST /api/orders, weight: 1, body: { productId: 3, quantity: 1 } }
+assert:
+  system:
+    - { metric: p95, op: "<", value: 1s }
+  marsad:
+    - an incident opens within 5m of run start
+limits:
+  max_arrivals: 140/s
+  max_duration: 5m

@@ -1,0 +1,29 @@
+protocol: 1
+scenario: shop-bad-input
+description: Orders the shop must refuse cleanly, mixed into ordinary browsing. A clean refusal is not a failure, so Marsad must stay quiet.
+target: shop-sim
+environment: test
+seed: 11
+load:
+  profile: steady
+  phases:
+    - { name: mix, arrivals: 20/s, duration: 4m }
+requests:
+  - { name: browse, call: "GET /api/products", weight: 50 }
+  - { name: missing-product, call: "GET /api/products/{id}", weight: 25, params: { id: 9999 } }
+  - name: oversize-order
+    call: POST /api/orders
+    weight: 25
+    body: { productId: 3, quantity: 900, card: ok }
+assert:
+  system:
+    - { metric: rejected_rate, op: ">=", value: 99%, request: missing-product }
+    - { metric: rejected_rate, op: ">=", value: 99%, request: oversize-order }
+    - { metric: error_rate, op: "<", value: 0.5% }
+    - { metric: timeouts, op: "<=", value: 0 }
+  marsad:
+    - { observe: incident, opens: false }
+    - { observe: gate, stays: pass, service: shop-gateway }
+limits:
+  max_arrivals: 20/s
+  max_duration: 5m

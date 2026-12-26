@@ -1,0 +1,46 @@
+{
+ "id": "shop-sim",
+ "base_url": "http://127.0.0.1:5320",
+ "environment": "test",
+ "ceiling": {
+  "max_arrivals": 150,
+  "max_duration": 900,
+  "max_requests": 100000,
+  "max_in_flight": 500
+ },
+ "ordinary_arrivals": 20,
+ "unlocks": [
+  "overload",
+  "stress",
+  "mutation"
+ ],
+ "services": [
+  "shop-gateway",
+  "shop-orders",
+  "shop-payments",
+  "shop-inventory"
+ ],
+ "telemetry": "marsad-sim-requests-shop-",
+ "endpoints": [
+  {
+   "method": "GET",
+   "path": "/api/products",
+   "note": "All products"
+  },
+  {
+   "method": "GET",
+   "path": "/api/products/{id}",
+   "note": "One product. id is a whole number, 1 to 40. A higher number does not exist (404)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/orders",
+   "note": "Places an order. JSON body: productId (1 to 40), quantity (whole number), card (ok, or declined for a refused card)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/orders/{id}",
+   "note": "One order. id is a whole number given when the order was placed"
+  }
+ ]
+}

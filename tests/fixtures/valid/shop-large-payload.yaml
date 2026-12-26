@@ -1,0 +1,27 @@
+protocol: 1
+scenario: shop-large-payload
+description: Ordinary ordering while oversized order bodies arrive, to see whether the shop refuses them without slowing everyone else.
+target: shop-sim
+environment: test
+load:
+  profile: steady
+  phases:
+    - { name: steady, arrivals: 15/s, duration: 3m }
+requests:
+  - { call: "POST /api/orders", body: { productId: 2, quantity: 1, card: ok } }
+stress:
+  pattern: large-payload
+  call: POST /api/orders
+  size: 2MB
+  rate: 2/s
+  during: steady
+assert:
+  system:
+    - { metric: p99, op: "<", value: 2s, during: steady }
+    - { metric: error_rate, op: "<", value: 1% }
+  marsad:
+    - { observe: silence, reported: false }
+limits:
+  max_arrivals: 20/s
+  max_duration: 5m
+  max_in_flight: 200

@@ -1,0 +1,12 @@
+config:
+  target: http://127.0.0.1:5460
+  http:
+    pool: 10
+  phases:
+  - duration: 10
+    arrivalRate: 0.5
+scenarios:
+- flow:
+  - get:
+      url: /x
+      followRedirect: false

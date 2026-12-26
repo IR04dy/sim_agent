@@ -1,0 +1,64 @@
+config:
+  target: http://127.0.0.1:5460
+  http:
+    timeout: 1
+    pool: 10
+    defaults:
+      headers:
+        user-agent: marsad-sim-agent/0.1
+  plugins:
+    metrics-by-endpoint:
+      useOnlyRequestNames: true
+  phases:
+  - name: p
+    duration: 10
+    arrivalRate: 4
+    maxVusers: 50
+  payload:
+  - path: typed.csv
+    fields:
+    - c0
+    - c1
+    - c2
+    order: sequence
+    cast: true
+  - path: text.csv
+    fields:
+    - c3
+    - c4
+    order: sequence
+    cast: false
+scenarios:
+- name: r0
+  weight: 2
+  flow:
+  - post:
+      url: /api/orders/{{ c0 }}
+      name: r0
+      followRedirect: false
+      qs:
+        page: '{{ c0 }}'
+        fixed: x y
+      headers:
+        x-client: web
+      json:
+        n: '{{ c0 }}'
+        b: '{{ c1 }}'
+        f: '{{ c2 }}'
+        s: '{{ c3 }}'
+        q: '{{ c4 }}'
+        lit: 7
+- name: r1
+  weight: 1
+  flow:
+  - get:
+      url: /slow?ms=3000
+      name: r1
+      followRedirect: false
+- name: r2
+  weight: 1
+  flow:
+  - get:
+      url: /missing
+      name: r2
+      followRedirect: false

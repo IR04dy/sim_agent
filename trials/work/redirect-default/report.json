@@ -1,0 +1,321 @@
+{
+  "aggregate": {
+    "period": 1797424060000,
+    "counters": {
+      "vusers.created_by_name.0": 20,
+      "vusers.created": 20,
+      "http.requests": 40,
+      "http.codes.302": 20,
+      "http.responses": 40,
+      "http.downloaded_bytes": 240,
+      "http.codes.200": 20,
+      "plugins.metrics-by-endpoint./redirect.codes.200": 20,
+      "vusers.failed": 0,
+      "vusers.completed": 20
+    },
+    "rates": {
+      "http.request_rate": 15
+    },
+    "firstCounterAt": 1797424066386,
+    "firstHistogramAt": 1797424066394,
+    "lastCounterAt": 1797424069636,
+    "lastHistogramAt": 1797424069636,
+    "firstMetricAt": 1797424066386,
+    "lastMetricAt": 1797424069636,
+    "summaries": {
+      "http.response_time": {
+        "min": 0,
+        "max": 2,
+        "count": 40,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "http.response_time.3xx": {
+        "min": 0,
+        "max": 2,
+        "count": 20,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "http.response_time.2xx": {
+        "min": 0,
+        "max": 1,
+        "count": 20,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "plugins.metrics-by-endpoint.response_time./redirect": {
+        "min": 0,
+        "max": 1,
+        "count": 20,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "vusers.session_length": {
+        "min": 2.6,
+        "max": 13.4,
+        "count": 20,
+        "mean": 6.1,
+        "p50": 4.1,
+        "median": 4.1,
+        "p75": 8.4,
+        "p90": 10.9,
+        "p95": 11.6,
+        "p99": 11.6,
+        "p999": 11.6
+      }
+    },
+    "histograms": {
+      "http.response_time": {
+        "min": 0,
+        "max": 2,
+        "count": 40,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "http.response_time.3xx": {
+        "min": 0,
+        "max": 2,
+        "count": 20,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "http.response_time.2xx": {
+        "min": 0,
+        "max": 1,
+        "count": 20,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "plugins.metrics-by-endpoint.response_time./redirect": {
+        "min": 0,
+        "max": 1,
+        "count": 20,
+        "mean": 0.6,
+        "p50": 1,
+        "median": 1,
+        "p75": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "vusers.session_length": {
+        "min": 2.6,
+        "max": 13.4,
+        "count": 20,
+        "mean": 6.1,
+        "p50": 4.1,
+        "median": 4.1,
+        "p75": 8.4,
+        "p90": 10.9,
+        "p95": 11.6,
+        "p99": 11.6,
+        "p999": 11.6
+      }
+    }
+  },
+  "intermediate": [
+    {
+      "period": "1797424060000",
+      "counters": {
+        "vusers.created_by_name.0": 20,
+        "vusers.created": 20,
+        "http.requests": 40,
+        "http.codes.302": 20,
+        "http.responses": 40,
+        "http.downloaded_bytes": 240,
+        "http.codes.200": 20,
+        "plugins.metrics-by-endpoint./redirect.codes.200": 20,
+        "vusers.failed": 0,
+        "vusers.completed": 20
+      },
+      "rates": {
+        "http.request_rate": 15
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797424066386,
+      "firstHistogramAt": 1797424066394,
+      "lastCounterAt": 1797424069636,
+      "lastHistogramAt": 1797424069636,
+      "firstMetricAt": 1797424066386,
+      "lastMetricAt": 1797424069636,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 2,
+          "count": 40,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "http.response_time.3xx": {
+          "min": 0,
+          "max": 2,
+          "count": 20,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 1,
+          "count": 20,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "plugins.metrics-by-endpoint.response_time./redirect": {
+          "min": 0,
+          "max": 1,
+          "count": 20,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "vusers.session_length": {
+          "min": 2.6,
+          "max": 13.4,
+          "count": 20,
+          "mean": 6.1,
+          "p50": 4.1,
+          "median": 4.1,
+          "p75": 8.4,
+          "p90": 10.9,
+          "p95": 11.6,
+          "p99": 11.6,
+          "p999": 11.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 2,
+          "count": 40,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "http.response_time.3xx": {
+          "min": 0,
+          "max": 2,
+          "count": 20,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 1,
+          "count": 20,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "plugins.metrics-by-endpoint.response_time./redirect": {
+          "min": 0,
+          "max": 1,
+          "count": 20,
+          "mean": 0.6,
+          "p50": 1,
+          "median": 1,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "p999": 1
+        },
+        "vusers.session_length": {
+          "min": 2.6,
+          "max": 13.4,
+          "count": 20,
+          "mean": 6.1,
+          "p50": 4.1,
+          "median": 4.1,
+          "p75": 8.4,
+          "p90": 10.9,
+          "p95": 11.6,
+          "p99": 11.6,
+          "p999": 11.6
+        }
+      }
+    }
+  ]
+}

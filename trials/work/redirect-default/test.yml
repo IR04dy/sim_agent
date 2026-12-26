@@ -1,0 +1,9 @@
+config:
+  target: http://127.0.0.1:5460
+  phases:
+  - duration: 4
+    arrivalRate: 5
+scenarios:
+- flow:
+  - get:
+      url: /redirect

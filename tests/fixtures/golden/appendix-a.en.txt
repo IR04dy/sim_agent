@@ -1,0 +1,35 @@
+Simulation on `license-test` (test): license-renewal-surge-and-report-flood
+
+A renewal surge on the License service, plus a flood of expensive report queries, to find where it breaks and confirm Marsad raises it.
+
+Set-up
+- Random choices are fixed by seed 20261216.
+- List `license_ids`, 5 values: 1001, 1002, 1003, 1004, 1005
+- List `plans`, 3 values: "basic", "standard", "premium"
+
+Before it starts
+- `GET /health` must answer 200.
+
+Load
+- Load with a spike.
+- `warm`: 5 requests a second for 1 minute.
+- `surge`: from 5 requests a second to 400 requests a second over 2 minutes.
+- `hold`: 400 requests a second for 5 minutes.
+- In all: 8 minutes, with a peak of 400 requests a second.
+
+Requests
+- 70% `POST /api/v1/licenses/{id}/renew` — id = a random item of the list license_ids, body {"plan": "<a random item of the list plans>"}
+- 30% `GET /api/v1/reports/usage?range=90d`
+
+Expected of the system
+- The response time of 95% of requests: below 1500 ms, up to 150 requests a second. Above that nothing is asserted.
+- Server errors (status 500 and above, or no answer): below 1% of requests, up to 150 requests a second. Above that nothing is asserted.
+
+Expected of Marsad
+- The band reaches 3 for any service of the target within 5 minutes of the first breach of an expectation of the system.
+- An incident opens for the service `license` within 5 minutes of the first breach of an expectation of the system.
+
+Limits
+- Never above 500 requests a second.
+- Never longer than 15 minutes.
+- The target's ceiling can lower these and never raises them.

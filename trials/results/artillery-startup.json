@@ -1,0 +1,17 @@
+{
+ "plain": {
+  "to_first_request_seconds": 2.5,
+  "run_seconds": 9.0,
+  "to_phase_started_line": 1.53
+ },
+ "plain_again": {
+  "to_first_request_seconds": 2.5,
+  "run_seconds": 8.9,
+  "to_phase_started_line": 1.5
+ },
+ "with_statsd_publisher": {
+  "to_first_request_seconds": 13.1,
+  "run_seconds": 20.3,
+  "to_phase_started_line": 12.07
+ }
+}

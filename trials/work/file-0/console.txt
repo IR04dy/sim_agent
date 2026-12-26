@@ -1,0 +1,3 @@
+Test run id: tzg9z_tdwr4j44ejp583fpbw69khtk9czdf_yd6g
+Phase started: unnamed (index: 0, duration: 12s) 15:39:39(+0300)
+

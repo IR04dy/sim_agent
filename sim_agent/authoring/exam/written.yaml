@@ -1,0 +1,16 @@
+protocol: 1
+scenario: everyday-shop
+description: Visitors browse and a few of them order.
+target: shop-sim
+environment: test
+load:
+  profile: steady
+  phases:
+    - { name: usual, arrivals: 5/s, duration: 1m }
+requests:
+  - { name: list, call: "GET /api/products", weight: 5 }
+  - { name: product, call: "GET /api/products/{id}", weight: 3, params: { id: "{{int(1,40)}}" } }
+  - { name: order, call: POST /api/orders, weight: 1, body: { productId: "{{int(1,40)}}", quantity: 1, card: ok } }
+assert:
+  system: ["error_rate < 1%"]
+limits: { max_arrivals: 5/s, max_duration: 1m }

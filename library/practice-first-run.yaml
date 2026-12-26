@@ -1,0 +1,25 @@
+protocol: 1
+scenario: practice-first-run
+description: "A first run on the practice target: ordinary browsing and a few orders for 30 seconds."
+target: standin
+environment: test
+data:
+  products: [1, 2, 3, 5, 8]
+load:
+  profile: steady
+  phases:
+    - { name: browse, arrivals: 10/s, duration: 30s }
+requests:
+  - { name: list, call: "GET /api/products", weight: 5 }
+  - { name: product, call: "GET /api/products/{id}", weight: 3, params: { id: "{{pick(products)}}" } }
+  - name: order
+    call: POST /api/orders
+    weight: 2
+    body: { productId: "{{pick(products)}}", quantity: "{{int(1,3)}}" }
+assert:
+  system:
+    - { metric: p95, op: "<", value: 500ms }
+    - { metric: error_rate, op: "<", value: 1% }
+limits:
+  max_arrivals: 10/s
+  max_duration: 1m

@@ -1,0 +1,40 @@
+{
+  "id": "standin",
+  "base_url": "http://127.0.0.1:5460",
+  "environment": "test",
+  "ceiling": {
+    "max_arrivals": 150,
+    "max_duration": 900,
+    "max_requests": 100000,
+    "max_in_flight": 500
+  },
+  "ordinary_arrivals": 20,
+  "unlocks": [
+    "overload",
+    "stress",
+    "mutation"
+  ],
+  "services": [
+    "practice-gateway",
+    "practice-catalog",
+    "practice-orders"
+  ],
+  "telemetry": "marsad-sim-requests-standin-",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "note": "Ten products"
+    },
+    {
+      "method": "GET",
+      "path": "/api/products/{id}",
+      "note": "One product. id is a whole number, 1 to 40. A higher number does not exist (404)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "note": "Places an order. JSON body: productId (1 to 40), quantity (1 to 10)"
+    }
+  ]
+}

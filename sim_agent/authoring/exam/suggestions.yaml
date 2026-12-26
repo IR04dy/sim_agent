@@ -1,0 +1,6 @@
+# What the model is asked to choose from the test library, for the same target. A choice is right when it names at least three tests that
+# pass every check, and one of the kinds below is among them.
+- { id: suggest-plain, lang: en, request: "", any: [smoke-quick, quality-everyday, load-climb, stress-surge] }
+- { id: suggest-ar, lang: ar, request: "", any: [smoke-quick, quality-everyday, load-climb, stress-surge] }
+- { id: suggest-sale, lang: en, request: "We expect a big sale on Friday and many visitors at once.", any: [stress-surge, load-climb, stress-limit, failure-recover] }
+- { id: suggest-security, lang: ar, request: "نخاف من مدخلات خاطئة وطلبات خبيثة", any: [security-wrong-inputs, security-large, security-slow] }
